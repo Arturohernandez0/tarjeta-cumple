@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>🎉 ¡Feliz Cumple! 🎂</title>
+  <meta name="description" content="Tarjeta de cumpleaños interactiva y ligera para abrir en el celular" />
+  <style>
+    :root {
+      --color: #ff6ec7;         /* rosado */
+      --color-2: #7ed6ff;       /* celeste */
+      --nombre: "Mari Paz";     /* nombre que se mostrará */
+      --fecha: "23 de agosto 2025";  /* fecha */
+    }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color: #1f2937;
+      background: radial-gradient(1200px 600px at 20% 0%, #fff5f9 0%, #fff9f1 35%, #ffffff 70%);
+      overflow-x: hidden;
+    }
+
+    .wrap {
+      min-height: 100%;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .card {
+      width: min(600px, 92vw);
+      background: #ffffffcc;
+      backdrop-filter: blur(6px);
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.08);
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      animation: floatIn .9s ease both;
+    }
+
+    @keyframes floatIn {
+      from { opacity: 0; transform: translateY(12px) scale(.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: 8px 14px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, var(--color), var(--color-2), #ffd166);
+      color: white;
+      font-weight: 700;
+      letter-spacing: .3px;
+      font-size: 14px;
+      box-shadow: 0 6px 18px rgba(0,0,0,.12);
+    }
+
+    h1 {
+      margin: 14px 0 6px;
+      font-size: clamp(26px, 5vw, 36px);
+    }
+
+    .subtitle {
+      margin: 0 0 16px;
+      color: #374151;
+      font-size: 14px;
+    }
+
+    .photo {
+      width: 140px;
+      height: 140px;
+      margin: 6px auto 12px;
+      border-radius: 9999px;
+      background: #fff;
+      border: 4px solid #fff;
+      box-shadow: 0 10px 24px rgba(0,0,0,.1);
+      background-size: cover;
+      background-position: center;
+      display: none;
+    }
+
+    .msg {
+      margin: 12px auto 0;
+      max-width: 50ch;
+      line-height: 1.5;
+      font-size: 16px;
+      text-align: center; /* ✅ centra el texto del mensaje */
+    }
+
+    .cta {
+      margin: 18px auto 10px;
+      display: inline-block;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(180deg, #ffffff, #f3f4f6);
+      color: #111827;
+      font-weight: 700;
+      box-shadow: 0 8px 16px rgba(0,0,0,.08);
+      cursor: pointer;
+      transition: transform .08s ease, box-shadow .2s ease;
+    }
+    .cta:active { transform: translateY(1px) scale(.99); }
+
+    .footer {
+      font-size: 12px;
+      color: #6b7280;
+      margin-top: 8px;
+    }
+
+    .balloon { position: absolute; bottom: -120px; width: 50px; height: 60px; border-radius: 50%; opacity: .85; }
+    .balloon:after { content: ""; position: absolute; width: 2px; height: 80px; background: #9ca3af; left: 50%; transform: translateX(-50%); top: 60px; opacity: .5; }
+    .b1 { left: 8%; background: var(--color); animation: rise 12s linear infinite; }
+    .b2 { left: 22%; background: #ffd166; animation: rise 14s linear infinite 1s; }
+    .b3 { left: 42%; background: #6ee7b7; animation: rise 16s linear infinite 2s; }
+    .b4 { left: 68%; background: var(--color-2); animation: rise 13s linear infinite 1.5s; }
+    .b5 { left: 86%; background: #c4b5fd; animation: rise 15s linear infinite .5s; }
+
+    @keyframes rise { to { transform: translateY(-120vh) rotate(6deg); } }
+
+    .confetti { position: fixed; top: -10px; width: 8px; height: 14px; pointer-events: none; will-change: transform, opacity; }
+
+    .spark { position: absolute; inset: -120px -120px auto auto; width: 220px; height: 220px; background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.7), transparent 60%); filter: blur(10px); }
+  </style>
+</head>
+<body data-photo-url="">
+  <div class="wrap">
+    <div class="card">
+      <div class="spark" aria-hidden="true"></div>
+      <span class="badge">🎉 ¡Feliz Cumple <span id="nombre"></span>!</span>
+      <h1>Hoy es un día muy especial 💖</h1>
+      <p class="subtitle">Que este <span id="fecha"></span> esté lleno de amor, alegría y sorpresas bonitas.</p>
+
+      <div id="foto" class="photo" role="img" aria-label="Foto"></div>
+
+      <p class="msg" id="mensaje">
+        🎉💘 ¡Feliz cumpleaños, Marypaz! 💘🎉<br>
+        Hoy no solo cumples un año más… ¡sino que el mundo celebra el día en que llegó alguien tan increíble como tú! 🥳🌹<br>
+        Que tu sonrisa brille más que las velas del pastel 🎂✨ y que la vida te regale tantos momentos hermosos como los que tú inspiras. 💕<br>
+        Eres como un regalo envuelto en alegría y ternura, y yo solo deseo que este día sea tan especial como tú. 💌💫
+      </p>
+
+      <button class="cta" id="btn">Tócame para confeti ✨</button>
+
+      <div class="footer">Muchas felicidades 💞</div>
+
+      <div class="balloon b1"></div>
+      <div class="balloon b2"></div>
+      <div class="balloon b3"></div>
+      <div class="balloon b4"></div>
+      <div class="balloon b5"></div>
+    </div>
+  </div>
+
+  <!-- 🎵 Música de fondo -->
+  <audio id="bg-music" loop>
+    <source src="snowflakes.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Sonido pop opcional al lanzar confeti -->
+  <audio id="pop" preload="auto">
+    <source src="data:audio/mp3;base64,//uQZAAAAAAAAAAAAAAAAAAAA..." type="audio/mpeg" />
+  </audio>
+
+  <script>
+    const nombre = getComputedStyle(document.documentElement).getPropertyValue('--nombre').replace(/(^\"|\"$)/g, '').trim();
+    const fecha = getComputedStyle(document.documentElement).getPropertyValue('--fecha').replace(/(^\"|\"$)/g, '').trim();
+    document.getElementById('nombre').textContent = nombre || 'Amor';
+    document.getElementById('fecha').textContent = fecha || 'tu día';
+
+    const photoUrl = document.body.getAttribute('data-photo-url');
+    if (photoUrl) {
+      const el = document.getElementById('foto');
+      el.style.backgroundImage = `url('${photoUrl}')`;
+      el.style.display = 'block';
+    }
+
+    const colors = ['#f472b6', '#fde047', '#60a5fa', '#34d399', '#c4b5fd'];
+    function confettiBurst(count = 120) {
+      const body = document.body;
+      const { innerWidth: w, innerHeight: h } = window;
+      for (let i = 0; i < count; i++) {
+        const c = document.createElement('div');
+        c.className = 'confetti';
+        c.style.left = Math.random() * w + 'px';
+        c.style.background = colors[Math.floor(Math.random() * colors.length)];
+        c.style.transform = `rotate(${Math.random()*360}deg)`;
+        c.style.opacity = 1;
+        const fall = () => {
+          const x = (Math.random() * 2 - 1) * 30;
+          const duration = 2 + Math.random() * 2.5;
+          const size = 6 + Math.random() * 8;
+          c.style.width = size + 'px';
+          c.style.height = size * 1.6 + 'px';
+          c.animate([
+            { transform: `translate(${x}px, 0) rotate(0deg)`, opacity: 1 },
+            { transform: `translate(${x}px, ${h + 40}px) rotate(360deg)`, opacity: .9 }
+          ], { duration: duration * 1000, easing: 'ease-in', fill: 'forwards' });
+        };
+        body.appendChild(c);
+        fall();
+        setTimeout(() => c.remove(), 4500);
+      }
+      const audio = document.getElementById('pop');
+      if (audio && typeof audio.play === 'function') {
+        audio.volume = 0.25;
+        audio.play().catch(()=>{});
+      }
+    }
+
+    const btn = document.getElementById('btn');
+    const bgMusic = document.getElementById('bg-music');
+
+    // Intento de reproducción automática (puede requerir interacción en móviles)
+    setTimeout(() => {
+      bgMusic.play().catch(() => {
+        console.log('El navegador requiere interacción para reproducir música.');
+      });
+    }, 1000);
+
+    // Asegurar música al tocar el botón
+    btn.addEventListener('click', () => {
+      confettiBurst();
+      bgMusic.play().catch(()=>{});
+      btn.textContent = 'Te amo 💫';
+    }, { once: false });
+
+    // Disparo automático sutil de confeti
+    setTimeout(confettiBurst, 600);
+  </script>
+</body>
+</html>
